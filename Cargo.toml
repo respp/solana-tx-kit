@@ -1,0 +1,11 @@
+[package]
+name = "solana-tx-kit"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Build, sign and send Solana transactions from Rust without the full SDK"
+license = "MIT"
+
+[dependencies]
+bs58 = "0.5"
+thiserror = "1"
