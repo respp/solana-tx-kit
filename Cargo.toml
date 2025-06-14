@@ -7,5 +7,7 @@ description = "Build, sign and send Solana transactions from Rust without the fu
 license = "MIT"
 
 [dependencies]
+base64 = "0.22"
 bs58 = "0.5"
+ed25519-dalek = "2"
 thiserror = "1"
