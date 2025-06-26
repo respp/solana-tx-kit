@@ -4,6 +4,7 @@ pub mod keypair;
 pub mod message;
 pub mod pubkey;
 pub mod rpc;
+pub mod send;
 pub mod shortvec;
 pub mod system;
 pub mod transaction;
