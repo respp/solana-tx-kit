@@ -104,11 +104,11 @@ pub fn send_and_confirm<T: Transport>(
                 SignatureStatus::Failed(err) => {
                     return Err(SendError::Failed { signature, err });
                 }
-                // seen but not confirmed: the old bytes can still win,
-                // so re-signing now could pay twice
-                SignatureStatus::Processed => continue,
+                // only "unknown" after the deadline means it is safe to
+                // re-sign; "processed" can still win, and re-signing then
+                // could pay twice
                 SignatureStatus::Unknown if expired => break,
-                SignatureStatus::Unknown => {}
+                SignatureStatus::Unknown | SignatureStatus::Processed => {}
             }
 
             // checked after the status, so the last look above already
